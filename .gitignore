@@ -20,6 +20,7 @@ pnpm-debug.log*
 .vscode/
 .idea/
 Thumbs.db
+.vs/
 
 # NOTE: do NOT add package-lock.json here.
 # The deploy workflow reads the lockfile to pick the package manager.
