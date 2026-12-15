@@ -1,0 +1,126 @@
+---
+/**
+ * "Currently building": the Active Repos, from src/data/currently-building.json.
+ *
+ * That file is regenerated weekly (see "Currently building" in README.md).
+ * Repos named in src/data/currently-building-hide.json are never shown,
+ * even if they are still in the data file.
+ *
+ * "Read more" links to a Project page when one has the same `repo` URL.
+ */
+import { getCollection } from 'astro:content';
+import { url } from '../lib/url';
+import data from '../data/currently-building.json';
+import hide from '../data/currently-building-hide.json';
+
+const key = (s: string) =>
+  s.toLowerCase().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/+$/, '');
+
+const hidden = new Set(hide.hidden.map(key));
+
+const projects = (
+  await getCollection('projects', ({ data }) => (import.meta.env.PROD ? !data.draft : true))
+).sort((a, b) => a.data.order - b.data.order);
+
+const entries = data.entries
+  .filter((e) => !hidden.has(key(e.repo)))
+  .sort((a, b) => b.lastCommit.localeCompare(a.lastCommit))
+  .map((e) => ({
+    ...e,
+    name: e.repo.split('/')[1],
+    href: `https://github.com/${e.repo}`,
+    page: projects.find((p) => p.data.repo && key(p.data.repo) === key(e.repo)),
+  }));
+
+const fmt = (d: string) =>
+  new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+
+{entries.length > 0 && (
+  <section class="wrap section" id="now">
+    <header class="section__head">
+      <h2>Currently building</h2>
+      <p class="section__note">Updated weekly</p>
+    </header>
+
+    <ul class="now">
+      {entries.map((e) => (
+        <li class="now__item">
+          <p class="now__meta">
+            <span class="tag">{e.language}</span>
+            <span class="now__when">
+              Updated <time datetime={e.lastCommit} data-ago>{fmt(e.lastCommit)}</time>
+            </span>
+          </p>
+          <h3 class="now__title">
+            <a href={e.href} rel="noopener">{e.name}</a>
+          </h3>
+          <p class="now__summary">{e.summary}</p>
+          <p class="now__links">
+            <a href={e.href} rel="noopener">Repo</a>
+            {e.page && <a href={url(`/projects/${e.page.id}`)}>Read more</a>}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<script>
+  // The site only rebuilds when it changes, so "X days ago" is worked out in
+  // the browser. Without JS the plain date stays.
+  const DAY = 86_400_000;
+  for (const t of document.querySelectorAll<HTMLTimeElement>('time[data-ago]')) {
+    const days = Math.floor((Date.now() - Date.parse(`${t.dateTime}T12:00:00Z`)) / DAY);
+    if (days < 0 || Number.isNaN(days)) continue;
+    t.textContent = days === 0 ? 'today' : days === 1 ? 'yesterday' : `${days} days ago`;
+  }
+</script>
+
+<style>
+  .now {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: var(--s-5);
+  }
+  .now__item {
+    border: 1px solid var(--ambient);
+    background: var(--surface);
+    padding: var(--s-4) var(--s-4) var(--s-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+  }
+  .now__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    margin: 0;
+  }
+  .now__when {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--moonlight);
+  }
+  .now__title { margin: 0; font-size: 1.15rem; }
+  .now__title a { color: inherit; text-decoration: none; }
+  .now__title a:hover { color: var(--lamp); }
+  .now__summary {
+    margin: 0;
+    color: var(--moonlight);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    flex: 1;
+  }
+  .now__links {
+    display: flex;
+    gap: var(--s-4);
+    margin: var(--s-2) 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+</style>

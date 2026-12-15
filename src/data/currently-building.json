@@ -1,0 +1,17 @@
+{
+  "updated": "2026-12-15",
+  "entries": [
+    {
+      "repo": "SogiDev/PathTracer",
+      "language": "C#",
+      "lastCommit": "2026-12-10",
+      "summary": "Added flight animation, abilities and damage, the Egg of Life environment with lighting, and world and screen UI with camera controls."
+    },
+    {
+      "repo": "DracniaStudios/BlueJayEngine",
+      "language": "C++",
+      "lastCommit": "2026-12-13",
+      "summary": "Brought up SDL GPU device rendering and wrote the engine roadmap: netcode plan, job API and mesh-based colliders."
+    }
+  ]
+}

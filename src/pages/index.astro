@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import CurrentlyBuilding from '../components/CurrentlyBuilding.astro';
 import { getCollection } from 'astro:content';
 
 // Drafts build locally so you can preview, but never publish.
@@ -11,7 +12,7 @@ const projects = (
 
 <BaseLayout
   title="Kuma — Game Programmer"
-  description="Gameplay and Engine Programmer. C++23, Raylib, Unity. Currently building Subject Veil, a first-person horror game, and documenting it on the SogiDev devlog channel."
+  description="Gameplay and Engine Programmer. C++23, Raylib, Unity. Currently building PathTracer, a Unity game in C#, and BlueJay, a C++ game engine, and documenting it on the SogiDev devlog channel."
 >
   <!-- ── Hero ────────────────────────────────────────────── -->
   <section class="hero">
@@ -22,8 +23,8 @@ const projects = (
       </h1>
       <p class="hero__lede">
         Gameplay and Engine Programming in C++23 and Unity — Enemy AI, Player Controls,
-        and the tools around them. Right now that means <strong>Subject Veil</strong>,
-        a first-person horror game running on an engine I wrote.
+        and the tools around them. Right now that means <strong>PathTracer</strong>,
+        a Unity game in C#, and <strong>BlueJay</strong>, a C++ game engine.
       </p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="#work">See the work</a>
@@ -34,6 +35,9 @@ const projects = (
     </div>
     <div class="hero__fade" aria-hidden="true"></div>
   </section>
+
+  <!-- ── Currently building (generated weekly) ─────────── -->
+  <CurrentlyBuilding />
 
   <!-- ── Work ────────────────────────────────────────────── -->
   <section class="wrap section" id="work">

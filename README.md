@@ -251,3 +251,18 @@ Nothing is rounded. `--radius: 0` is the entire scale, same as the engine.
 
 All of it lives in `src/styles/global.css`. To reskin the site, change the
 tokens at the top of that file and touch nothing else.
+
+---
+
+## Currently building (updated weekly)
+
+**READ:** the "Currently building" section on the homepage is generated, not
+hand-written. Terms are defined in `CONTEXT.md`.
+
+- `src/data/currently-building.json` holds the entries. A scheduled Claude task
+  rewrites it every Sunday at 10:00 AM ET and opens a pull request. Nothing goes
+  live until you merge it. No changes means no PR.
+- `src/data/currently-building-hide.json` is the Hide List. Add `"owner/repo"`
+  to `hidden` to keep a repo off the page for good.
+- "Read more" appears by itself when a Project page's `repo:` matches the entry.
+- Project pages in `src/content/projects/` are never touched by the task.
