@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-20",
   "entries": [
     {
-      "repo": "SogiDev/PathTracer",
-      "language": "C#",
-      "lastCommit": "2026-12-10",
-      "summary": "Added flight animation, abilities and damage, the Egg of Life environment with lighting, and world and screen UI with camera controls."
+      "repo": "SogiDev/sogidev.github.io",
+      "language": "Astro",
+      "lastCommit": "2026-12-14",
+      "summary": "Added a weekly-updated Currently building section to the portfolio homepage."
     },
     {
       "repo": "DracniaStudios/BlueJayEngine",
