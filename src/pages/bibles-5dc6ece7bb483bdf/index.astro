@@ -1,0 +1,312 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+/**
+ * Hidden page: a spoiler-free summary of the findings of the eight Drive Me To Insanity game bibles.
+ * Not linked from the header, footer, home page or any other page, and
+ * marked noindex. Reached only by its address.
+ * Content mirrors the bibles as synced on 22 December 2026.
+ */
+
+interface Bible {
+  id: string;
+  n: number;
+  name: string;
+  question: string;
+  findings: string[];
+  open: string[];
+}
+
+const bibles: Bible[] = [
+  {
+    id: 'gdd',
+    n: 1,
+    name: 'Game Design Document',
+    question: 'What is the game, how does it play, and where does the demo end?',
+    findings: [
+      'A real-time action RPG where you play a growing god. The whole game is real-time; the spin mechanic is removed.',
+      'Three pillars: Randomized Events, Combat for Control, Story-Driven Success.',
+      'The 3-action rule is hard: every system is a UI Event, Moving the Character, or Attacking Combatants. Lock-on counts as Moving.',
+      'Four loadout slots, each holding an ability, a weapon, or fists. Defense is a slotted ability, not a button. There are no starting classes or presets: the tutorial hands over one ability per attack style.',
+      'Every ability is a Base (sacred-geometry symbol), an Element, and a Form. A hidden stat, Elemental Encounters (eight counters, none decay), shapes enemy behavior, environment recolor, and story.',
+      'Four difficulty modes: Believe, Work, Grind, Insane. Believe and Work allow manual saves; Grind and Insane autosave only. Enemy difficulty also rises with the number of realms cleared.',
+      'The demo is single-player and offline and ends at one miniboss, the Etymo facet Thoth. The Steam release is July 2027, with Chapter 1 as its minimum.',
+    ],
+    open: [
+      'Ability size definition.',
+      'Per-mode rule values (loss effects, item drops, resets).',
+      'Currency name, sources, sinks, and prices.',
+      'Milestone dates.',
+      'Whether reloading an old save could farm Elemental Encounters.',
+      'Design and scope of the five Chapter 1 enemy types.',
+    ],
+  },
+  {
+    id: 'world',
+    n: 2,
+    name: 'World Bible',
+    question: 'What is the world, how is it built, and who lives in it?',
+    findings: [
+      'Every god is an ideology that gained will, and every realm begins as a blank page. Black and white is the baseline of every realm.',
+      'Eight locations map one-to-one to eight sacred-geometry symbols and eight Elements: Etymo (Seed of Life, Etymosis), Gematria (Tree of Life, Water), Alchemy (Fruit of Life, Fire), Trivium (Sri Yantra and Mandalas, Air), Freemasonry (Vesica Piscis, Earth), Hermeticism (Merkaba, Light), Metaphysics (Metatron’s Cube, Dark), and the Kingdom of Iye (Flower of Life, Physical).',
+      'Etymo’s realm is first and the Kingdom is last. The middle six can be played in any order from the World Map.',
+      'Realms have no living residents. Trading and talking happen at real-world stops: nodes on the World Map in the demo, a short playable stretch in the release. Realms can hold ruined town spaces with restorable echoes.',
+      'Canon is fixed; the player changes only the present state of the world. Every name is built from a real root, and “Iye” is the one exception.',
+      'Numero is a traveling guide with no realm, so the eight-location rule holds.',
+    ],
+    open: [
+      'Etymo’s own false truth (the six others are proposals).',
+      'What the Spiral Sickness is.',
+      'Whether later games let NPC interaction fork canon.',
+      'Research checks on the six gods’ Architects and roots.',
+    ],
+  },
+  {
+    id: 'narrative',
+    n: 3,
+    name: 'Narrative Bible',
+    question: 'What happens, and how does the player experience it?',
+    findings: [
+      'Three acts of nine beats each. Act 1 is Chapter 1, in the black-and-white Etymo realm. Theme: new ideas survive only when they are questioned and shared.',
+      'Etymo is five facets: Thoth, Nabu, Saraswati, Bragi, and the Logos. Thoth, Nabu and Bragi are fights; Saraswati and the Logos are trials the player passes, never kills.',
+      'Iye meets the other gods in their own realms, in an order the player chooses.',
+      'The plot is one fixed story. The player decides in only two places, and neither changes what happens.',
+      'The Choice beat is a scripted scene with no player choice.',
+    ],
+    open: [
+      'The exact beat where the demo ends after the first facet fight.',
+      'Facet counts for the six other gods.',
+    ],
+  },
+  {
+    id: 'character',
+    n: 4,
+    name: 'Character Bible',
+    question: 'Who are the characters, what does each want, and how do they connect?',
+    findings: [
+      'A cast of seven gods plus the player’s character, Iye. Every god follows one pattern: an ideology made of facets.',
+      'The allied gods are Gemato, Alkemo, Trivio, Masono, Hermeto, and Metaphyso. Their names are final.',
+      'Iye has set, short lines and one neutral design. The player picks he/him or she/her at New Game and the text adapts.',
+      'Saraswati and the Logos are drawn from their myths and are never plain kill targets. No figure from a living faith is a fight target.',
+      'For the demo only Iye, Etymo and Thoth are on screen in full. The release needs every full entry.',
+    ],
+    open: [
+      'One-line temperaments of the facets and allied gods are marked Inference until Kuma confirms them.',
+    ],
+  },
+  {
+    id: 'art',
+    n: 5,
+    name: 'Art Bible',
+    question: 'How should the game look, and what keeps that look consistent?',
+    findings: [
+      'Stylized mid-poly 3D. The low-poly fallback is dropped. The camera is third-person dominant and a key or button toggles first person at any time.',
+      'Black and white is the baseline; color always means a god or an Element. Each Element has one signature color (hues left to commissioned artists); Light and Dark stay black, white, and gold.',
+      'The Etymo realm is ruined archive architecture with Seed of Life geometry carved into floors and doorways. The ink-and-page look is a proposal on hold.',
+      'No AI-generated content of any kind. Art is asset packs plus commissions, with characters and enemies commissioned first.',
+      'Environment assets pass through one shared palette shader with a per-realm color ramp; characters keep their own colors. Footprints are black when new and recolor as the realm is restored.',
+      'Starting budgets: player about 15k triangles, enemies and gods 10k to 20k, props 500 to 5k. Target is 60 fps on Steam Deck at 800p.',
+    ],
+    open: [
+      'What to borrow from the reference games.',
+      'Commission budget and exact Element hues.',
+      'Look of Etymo-realm enemies and their corruption (artists will propose).',
+      'First-person arms and held items.',
+      'Footprint color delay and mask budget.',
+    ],
+  },
+  {
+    id: 'audio',
+    n: 6,
+    name: 'Audio Bible',
+    question: 'How should the game sound, and how is it built?',
+    findings: [
+      'No AI-generated audio and no voiced characters; dialogue is text with a per-speaker signature sound. The demo uses Unity’s built-in audio, and FMOD comes with the release.',
+      'Music is sparse and ambient, with a style per realm. Each realm has one track with several layers in the same key, driven by combat state, dominant Element, and realm restoration. Near death, the music drops to a heartbeat or low drone.',
+      'Chapter 1 boss tracks are Thoth, Nabu, Bragi, and Etymo. The Saraswati and Logos trials use a calmer layer of the realm track.',
+      'The real world has ambience only; the first music the player hears is the realm track after a doorway.',
+      'Mix priority: enemy warnings, own cast and hit confirmation, dialogue sounds, music layers, then ambience and footsteps.',
+    ],
+    open: [
+      'Total audio budget.',
+      'Health thresholds for the near-death drop.',
+      'Release SFX scope.',
+      'Per-realm music genres are proposals awaiting confirmation.',
+    ],
+  },
+  {
+    id: 'ui',
+    n: 7,
+    name: 'UI/UX Style Guide',
+    question: 'How does the interface look, read, and behave?',
+    findings: [
+      'Keyboard and mouse and gamepad both work from day one with focus-based navigation. Steam Deck is a performance target only.',
+      'Dark theme by default (a light theme comes by release), black, white, and gold, with one accent per realm. The ink theme is dropped and kept only as a proposal.',
+      'The HUD is a top health bar, four slots at bottom center, a floating enemy bar, and a mode indicator. Outside combat it also shows a currency counter and a minimap. Every element can be toggled in Settings.',
+      'Menus pause the game; world UI never does. In Believe and Work the shop and inventory pause even in fights; in Grind and Insane they run live and inventory is locked in encounters.',
+      'New Game picks a name, icon, pronouns, and difficulty. There is no starting class. Save slots show name, icon, date, mode, location, and play time.',
+      'Accessibility: text scaling, colorblind safety, reduced motion and flash. English first, translation-ready.',
+    ],
+    open: [
+      'Exact colors, fonts, and sizes (the design-system values are placeholders).',
+      'Per-mode loss values.',
+    ],
+  },
+  {
+    id: 'tdd',
+    n: 8,
+    name: 'Technical Design Document',
+    question: 'How is the game built, saved, and shipped?',
+    findings: [
+      'Unity 6000.7 with URP, in the PathTracer project, for the demo and the release. BlueJay is a later port or continuation.',
+      'One scene per realm plus a persistent scene, with smaller scenes loaded additively at area edges. Content is data with permanent IDs.',
+      'Saves are one folder per slot with a schema version and safe temp-file writes, synced by Steam Auto-Cloud. Each save stores the mode and the eight Elemental Encounters counters.',
+      'Rendering: a shared palette shader per realm, a shared character material, and one saved footprint mask per realm.',
+      'Game code never calls audio or network APIs directly, which keeps the FMOD switch and a later online mode small. Networking packages stay installed but unused in the demo.',
+      'Build order: Combat, World, Look, Foundations, Content, Release prep. Testing is manual, with a written checklist run before every build.',
+    ],
+    open: [
+      'Milestone dates.',
+      'Core levels in saved ability recipes.',
+      'Footprint mask resolution and area size.',
+      'Pending on Kuma’s side: delete GameManager.cs and test BuildRelease.cs.',
+    ],
+  },
+];
+
+const decisions: { q: string; a: string }[] = [
+  { q: 'Enemy types', a: 'Every Chapter 1 enemy uses the realm’s Element as its main Element, with hints of others. The five types are kept; design is scoped later.' },
+  { q: 'Difficulty scaling', a: 'Scales with realms cleared, not with location or chapter.' },
+  { q: 'Shops and towns', a: 'Shops, traders, and talking are real-world stops. Town saving is a quest chain in the realm’s ruined spaces.' },
+  { q: 'Classes and presets', a: 'None. New Game picks only difficulty (plus name, icon, pronouns). The tutorial unlocks one ability per attack style.' },
+  { q: 'Choice beat', a: 'A scripted scene with no player choice. Story choices drop to two.' },
+  { q: 'Art style', a: 'Mid-poly; the low-poly fallback is dropped.' },
+  { q: 'Camera', a: 'A key or button toggles first person at any time; third person is the default.' },
+  { q: 'Etymo realm look', a: 'Ruined archive architecture, black and white, Seed of Life geometry. No letter-shaped enemies. Enemy and corruption looks are open for artists.' },
+  { q: 'Steam Deck', a: 'Performance target only (60 fps at 800p). No Deck-specific controls.' },
+  { q: 'Dialogue sound', a: 'Text-appearing sound with a per-speaker signature. The ink sound is dropped.' },
+  { q: 'Release date', a: 'Steam, July 2027.' },
+  { q: 'HUD', a: 'Adds a currency counter and a minimap outside combat, toggleable in Settings.' },
+  { q: 'Boss music', a: 'Thoth, Nabu, Bragi, and Etymo get tracks. Saraswati and the Logos use a calmer layer.' },
+];
+
+const connections: string[] = [
+  'World and Art: the realm, symbol, and Element table in the World Bible is the Base and color system in the Art Bible and the ability effects in the GDD.',
+  'Narrative and Character: the five Etymo facets are defined once in the Character Bible and used as beats in the Narrative Bible.',
+  'GDD and TDD: the four modes, the Elemental Encounters counters, and the 3-action rule become save fields and code rules in the TDD.',
+  'Art and TDD: triangle budgets, the palette shader, and footprint masks are accepted in the TDD and must be re-checked now that the style is mid-poly.',
+  'Audio and TDD: Unity audio for the demo and FMOD for the release both sit behind one AudioManager.',
+  'UI/UX and GDD: the HUD, menus, New Game, and save slots follow the GDD’s no-class, four-mode rules.',
+];
+---
+
+<BaseLayout
+  title="Game bible findings"
+  description="Private summary of the Drive Me To Insanity game bibles."
+  noindex
+>
+  <section class="wrap hero">
+    <p class="eyebrow">Drive Me To Insanity · Game bibles · Synced 22 December 2026</p>
+    <h1>The findings, in one place.</h1>
+    <p class="lede">
+      Eight bibles describe one game: a real-time action RPG where you play a growing god.
+      This page collects what each bible decided, what is still open, and how they connect.
+    </p>
+    <nav aria-label="Bibles" class="toc">
+      <ol>
+        {bibles.map((b) => <li><a href={`#${b.id}`}>{b.name}</a></li>)}
+        <li><a href="#decisions">Sync decisions</a></li>
+        <li><a href="#connections">Connections</a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <section class="wrap">
+    {bibles.map((b) => (
+      <article class="bible" id={b.id}>
+        <header>
+          <p class="eyebrow">Bible {b.n} of 8</p>
+          <h2>{b.name}</h2>
+          <p class="q">{b.question}</p>
+        </header>
+        <h3>Findings</h3>
+        <ul>{b.findings.map((f) => <li>{f}</li>)}</ul>
+        <h3>Still open</h3>
+        <ul class="open">{b.open.map((o) => <li>{o}</li>)}</ul>
+      </article>
+    ))}
+  </section>
+
+  <section class="wrap" id="decisions">
+    <h2>Decisions from the 22 December sync</h2>
+    <p class="q">Kuma’s answers when the eight bibles were checked against each other. Every bible was updated to match.</p>
+    <dl class="dec">
+      {decisions.map((d) => (
+        <>
+          <dt>{d.q}</dt>
+          <dd>{d.a}</dd>
+        </>
+      ))}
+    </dl>
+  </section>
+
+  <section class="wrap" id="connections">
+    <h2>How the bibles connect</h2>
+    <ul>{connections.map((c) => <li>{c}</li>)}</ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { padding-block: var(--s-8) var(--s-6); }
+  .lede { color: var(--moonlight); max-width: 60ch; font-size: 1.1rem; }
+  .toc ol {
+    list-style: none;
+    padding: 0;
+    margin: var(--s-5) 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-4);
+  }
+  .toc a {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .bible {
+    border-top: 1px solid var(--ambient);
+    padding-block: var(--s-6);
+  }
+  .q { color: var(--moonlight); }
+  h3 {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--moonlight);
+    margin-top: var(--s-5);
+  }
+  ul { max-width: var(--measure); padding-left: 1.2em; }
+  li { margin-bottom: var(--s-2); }
+  li::marker { color: var(--lamp); }
+  ul.open li::marker { color: var(--moonlight); }
+  summary {
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--lamp);
+  }
+  #decisions, #connections { padding-block: var(--s-6); border-top: 1px solid var(--ambient); }
+  .dec {
+    display: grid;
+    grid-template-columns: minmax(10rem, 14rem) 1fr;
+    gap: var(--s-2) var(--s-5);
+    max-width: 62rem;
+  }
+  .dec dt { font-family: var(--font-mono); font-size: 0.85rem; color: var(--beam); }
+  .dec dd { margin: 0 0 var(--s-3); }
+  @media (max-width: 640px) {
+    .dec { grid-template-columns: 1fr; }
+    .dec dd { margin-bottom: var(--s-4); }
+  }
+</style>
